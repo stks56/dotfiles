@@ -125,3 +125,14 @@ vim.api.nvim_create_user_command("OpenPullRequest", function()
 		end)
 	end)
 end, { nargs = 0, force = true, desc = "Open the pull requests of the current branch with snacks.gh" })
+
+vim.api.nvim_create_user_command("SidekickRun", function(opts)
+	local name = "custom_" .. vim.fn.sha256(opts.args):sub(1, 8)
+	local config = require("sidekick.config")
+
+	config.cli.tools[name] = {
+		cmd = { "zsh", "-c", opts.args },
+	}
+
+	require("sidekick.cli").toggle({ name = name, focus = true })
+end, { nargs = "+" })
