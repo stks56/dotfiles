@@ -2,8 +2,8 @@
 
 {
   home.packages = [
-    pkgs.llm-agents.codex
-    pkgs.llm-agents.codex-acp
+    pkgs.codex
+    pkgs.codex-acp
   ];
 
   home.file = {

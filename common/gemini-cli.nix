@@ -2,6 +2,6 @@
 
 {
   home.packages = [
-    pkgs.llm-agents.gemini-cli
+    pkgs.gemini-cli
   ];
 }

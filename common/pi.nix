@@ -2,8 +2,7 @@
 
 {
   home.packages = [
-    pkgs.llm-agents.pi
-    pkgs.llm-agents.pi-acp
+    pkgs.pi-coding-agent
   ];
 
   home.file = {

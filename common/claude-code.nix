@@ -2,8 +2,8 @@
 
 {
   home.packages = [
-    pkgs.llm-agents.claude-code
-    pkgs.llm-agents.claude-agent-acp
+    pkgs.claude-code
+    pkgs.claude-agent-acp
   ];
 
   home.file = {

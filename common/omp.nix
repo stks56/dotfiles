@@ -2,6 +2,6 @@
 
 {
   home.packages = [
-    pkgs.llm-agents.omp
+    pkgs.omp
   ];
 }
