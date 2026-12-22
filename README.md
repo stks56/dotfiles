@@ -45,3 +45,26 @@ usually...
 home-manager switch --flake .#unizm --impure
 ```
 
+## binary cache (all hosts)
+
+Fetch prebuilt [llm-agents.nix](https://github.com/numtide/llm-agents.nix) packages (codex, codex-acp, omp, ...) instead of building them from source.
+`nixConfig` in `flake.nix` is ignored by nix-daemon unless you are a trusted user, so add the cache to the system config once per host after installing nix.
+
+```sh
+sudo tee -a /etc/nix/nix.conf <<'EOF'
+extra-substituters = https://cache.numtide.com
+extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+EOF
+```
+
+restart nix-daemon
+
+```sh
+# darwin
+sudo launchctl kickstart -k system/org.nixos.nix-daemon
+# linux
+sudo systemctl restart nix-daemon
+```
+
+On NixOS, set the same values in `nix.settings` of the system configuration instead.
+
